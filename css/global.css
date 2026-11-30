@@ -1,0 +1,134 @@
+:root {
+  --primaria: #2563eb;
+  --secundaria: #16a34a;
+  --alerta: #f59e0b;
+  --fundo: #f0f9ff;
+  --texto: #1e293b;
+  --branco: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: var(--fundo);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+.topo {
+  background: var(--primaria);
+  color: var(--branco);
+  text-align: center;
+  padding: 1.2rem 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.topo h1 {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.seletor-nivel {
+  margin-top: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+}
+
+.seletor-nivel select {
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.container {
+  max-width: 900px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+.menu-jogos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.card-jogo {
+  background: var(--branco);
+  border: 3px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 1rem;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.card-jogo span {
+  font-size: 1.8rem;
+}
+
+.card-jogo:hover,
+.card-jogo.ativo {
+  border-color: var(--primaria);
+  transform: translateY(-2px);
+  background: #eff6ff;
+}
+
+.palco-jogo {
+  background: var(--branco);
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.btn-acao {
+  background: var(--secundaria);
+  color: var(--branco);
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1.4rem;
+  font-size: 1.05rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 0.4rem;
+}
+
+.btn-som {
+  background: var(--alerta);
+}
+
+.feedback {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: bold;
+  min-height: 1.6rem;
+}
+
+@media (max-width: 480px) {
+  .seletor-nivel {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .seletor-nivel select {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

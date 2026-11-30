@@ -1,0 +1,70 @@
+.forca-dica {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 0.6rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  display: inline-block;
+  margin: 0.5rem 0 1rem;
+}
+
+.forca-status {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+}
+
+.forca-palavra {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 1.5rem;
+}
+
+.slot-letra {
+  width: 44px;
+  height: 52px;
+  border-bottom: 4px solid var(--primaria);
+  font-size: 2rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--texto);
+}
+
+.teclado-forca {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(42px, 1fr));
+  gap: 0.4rem;
+  max-width: 560px;
+  margin: 0 auto 1rem;
+}
+
+.btn-letra {
+  padding: 0.7rem 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: #f8fafc;
+  cursor: pointer;
+}
+
+.btn-letra:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-letra.certa {
+  background: #dcfce7;
+  border-color: var(--secundaria);
+  color: #166534;
+}
+
+.btn-letra.errada {
+  background: #fee2e2;
+  border-color: #ef4444;
+  color: #991b1b;
+}

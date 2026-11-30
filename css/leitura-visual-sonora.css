@@ -1,0 +1,56 @@
+.palavra-destaque {
+  font-size: 2.8rem;
+  letter-spacing: 0.25rem;
+  font-weight: 800;
+  color: var(--primaria);
+  margin: 1rem 0;
+}
+
+.silabas {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 1.2rem;
+}
+
+.silaba-badge {
+  background: #dbeafe;
+  color: #1e40af;
+  padding: 0.35rem 0.85rem;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 1.2rem;
+}
+
+.opcoes-imagens {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  max-width: 520px;
+  margin: 1.2rem auto;
+}
+
+.btn-imagem {
+  background: #f8fafc;
+  border: 3px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 1.2rem 0.5rem;
+  font-size: 3.2rem;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-imagem:hover {
+  border-color: var(--primaria);
+  transform: scale(1.04);
+}
+
+.btn-imagem.correto {
+  background: #dcfce7;
+  border-color: var(--secundaria);
+}
+
+.btn-imagem.errado {
+  background: #fee2e2;
+  border-color: #ef4444;
+}
