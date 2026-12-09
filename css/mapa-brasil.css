@@ -1,0 +1,204 @@
+.mapa-brasil-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(260px, 0.85fr);
+  align-items: start;
+  gap: 1.25rem;
+  max-width: 1050px;
+  margin: 1.25rem auto 0;
+  text-align: left;
+}
+
+.visual-mapa-brasil {
+  min-width: 0;
+}
+
+.mapa-estados-brasil {
+  display: block;
+  width: min(100%, 560px);
+  height: auto;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.estado-mapa-brasil {
+  fill: #bfdbfe;
+  stroke: #fff;
+  stroke-width: 1.3;
+  cursor: pointer;
+  transition: fill 0.15s, stroke 0.15s;
+}
+
+.estado-mapa-brasil:hover,
+.estado-mapa-brasil:focus {
+  fill: #60a5fa;
+  stroke: #1d4ed8;
+  stroke-width: 2.2;
+  outline: none;
+}
+
+.estado-mapa-brasil.selecionado {
+  fill: #fbbf24;
+  stroke: #92400e;
+  stroke-width: 2;
+}
+
+.estado-mapa-brasil.concluido {
+  fill: #86efac;
+  cursor: default;
+}
+
+.rotulo-uf-mapa-brasil {
+  fill: #1e3a8a;
+  font-size: 13px;
+  font-weight: 800;
+  pointer-events: none;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.fonte-mapa-brasil {
+  margin-top: 0.35rem;
+  color: #64748b;
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.instrucoes-mapa-brasil {
+  margin-top: 0.5rem;
+  line-height: 1.5;
+}
+
+.painel-mapa-brasil {
+  padding: 1rem;
+  border: 2px solid #dbeafe;
+  border-radius: 16px;
+  background: #f8fbff;
+}
+
+.progresso-mapa-brasil {
+  color: #1d4ed8;
+  font-weight: 800;
+}
+
+.pontuacao-mapa-brasil {
+  margin-top: 0.3rem;
+  color: #475569;
+  font-size: 0.9rem;
+}
+
+.painel-mapa-brasil h3 {
+  margin: 1rem 0 0.7rem;
+  color: #1d4ed8;
+  line-height: 1.35;
+}
+
+.opcoes-capitais-brasil {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.opcao-capital-brasil,
+.botao-estado-brasil {
+  border: 2px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  color: #1e293b;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.opcao-capital-brasil {
+  min-height: 48px;
+  padding: 0.6rem;
+}
+
+.opcao-capital-brasil:hover,
+.botao-estado-brasil:hover:not(:disabled) {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.opcao-capital-brasil:disabled,
+.botao-estado-brasil:disabled {
+  cursor: default;
+  opacity: 0.65;
+}
+
+.feedback-mapa-brasil {
+  min-height: 3.5rem;
+  margin-top: 0.8rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.painel-mapa-brasil .btn-acao {
+  width: 100%;
+  margin: 0.35rem 0 0;
+}
+
+.lista-mapa-brasil {
+  max-width: 1050px;
+  margin: 1rem auto 0;
+  text-align: left;
+}
+
+.lista-mapa-brasil h3 {
+  margin-bottom: 0.6rem;
+  color: #1d4ed8;
+}
+
+.botoes-estados-brasil {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.botao-estado-brasil {
+  display: flex;
+  min-width: 0;
+  min-height: 40px;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.5rem;
+  text-align: left;
+}
+
+.botao-estado-brasil.selecionado {
+  border-color: #d97706;
+  background: #fffbeb;
+}
+
+.botao-estado-brasil.concluido {
+  border-color: #16a34a;
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.sigla-estado-brasil {
+  flex: 0 0 2rem;
+  color: #1d4ed8;
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .mapa-brasil-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mapa-estados-brasil {
+    width: min(100%, 500px);
+  }
+
+  .botoes-estados-brasil {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 380px) {
+  .botoes-estados-brasil {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,7 +1,8 @@
 function iniciarCacaPalavras(container, nivel) {
   const palavrasNivel = obterPalavrasPorNivel(nivel);
   const tamanhoGrade = Number(nivel) === 1 ? 8 : 9;
-  const selecionadas = palavrasNivel.slice(0, 4).map(item => item.palavra);
+  const disponiveis = palavrasNivel.filter(item => item.palavra.length <= tamanhoGrade);
+  const selecionadas = embaralhar(disponiveis).slice(0, 4).map(item => item.palavra);
 
   let grade = [];
   let posicoesPalavras = {};
@@ -9,6 +10,17 @@ function iniciarCacaPalavras(container, nivel) {
   let selecionando = [];
   let errosSelecao = 0;
   let resultadoSalvo = false;
+  let salvandoResultado = false;
+  let partidaEncerrada = false;
+
+  function embaralhar(array) {
+    const embaralhado = [...array];
+    for (let i = embaralhado.length - 1; i > 0; i--) {
+      const indice = Math.floor(Math.random() * (i + 1));
+      [embaralhado[i], embaralhado[indice]] = [embaralhado[indice], embaralhado[i]];
+    }
+    return embaralhado;
+  }
 
   function gerarGrade() {
     grade = Array.from({ length: tamanhoGrade }, () =>
@@ -105,16 +117,9 @@ function iniciarCacaPalavras(container, nivel) {
         feedback.style.color = "#16a34a";
         feedback.textContent = "🎉 Parabéns! Você encontrou todas as palavras!";
         falarTexto("Parabéns! Você encontrou todas as palavras!");
-        if (!resultadoSalvo) {
-          resultadoSalvo = true;
-          AlunosApp.salvarResultado({
-            jogo: "caca",
-            nivel: Number(nivel),
-            pontuacao: Math.max(0, selecionadas.length * 10 - errosSelecao * 2),
-            acertos: encontradas.size,
-            erros: errosSelecao,
-            detalhes: { palavras: selecionadas }
-          });
+        if (!salvarResultado()) {
+          feedback.style.color = "#dc2626";
+          feedback.textContent = "Você encontrou todas! Selecione um aluno e clique em Salvar e finalizar.";
         }
       } else {
         feedback.style.color = "#16a34a";
@@ -124,6 +129,48 @@ function iniciarCacaPalavras(container, nivel) {
       errosSelecao++;
       limparSelecao();
     }
+  }
+
+  function salvarResultado() {
+    if (resultadoSalvo) return true;
+    if (salvandoResultado) return false;
+
+    salvandoResultado = true;
+    const salvo = AlunosApp.salvarResultado({
+      jogo: "caca",
+      nivel: Number(nivel),
+      pontuacao: Math.max(0, encontradas.size * 10 - errosSelecao * 2),
+      acertos: encontradas.size,
+      erros: errosSelecao,
+      detalhes: { palavras: selecionadas }
+    });
+    salvandoResultado = false;
+    resultadoSalvo = salvo;
+    return salvo;
+  }
+
+  function finalizarPartida() {
+    if (partidaEncerrada || salvandoResultado) return;
+
+    const feedback = document.getElementById("feedback-caca");
+    if (encontradas.size === 0 && errosSelecao === 0 && selecionando.length === 0) {
+      feedback.style.color = "#b45309";
+      feedback.textContent = "Jogue um pouco antes de finalizar para salvar seu resultado.";
+      return;
+    }
+
+    if (!salvarResultado()) {
+      feedback.style.color = "#dc2626";
+      feedback.textContent = "Não foi possível salvar. Selecione um aluno e tente novamente.";
+      return;
+    }
+
+    partidaEncerrada = true;
+    container.querySelectorAll(".celula-caca, #btn-limpar-caca, #btn-novo-caca, #btn-finalizar-caca").forEach(botao => {
+      botao.disabled = true;
+    });
+    feedback.style.color = "#16a34a";
+    feedback.textContent = `Partida salva! ${encontradas.size} palavra(s) encontrada(s), ${Math.max(0, encontradas.size * 10 - errosSelecao * 2)} pontos.`;
   }
 
   function limparSelecao() {
@@ -145,6 +192,8 @@ function iniciarCacaPalavras(container, nivel) {
     selecionando = [];
     errosSelecao = 0;
     resultadoSalvo = false;
+    salvandoResultado = false;
+    partidaEncerrada = false;
 
     container.innerHTML = `
       <h2>🔍 Caça-Palavras</h2>
@@ -155,6 +204,7 @@ function iniciarCacaPalavras(container, nivel) {
         <div>
           <button class="btn-acao" id="btn-limpar-caca">Limpar Seleção</button>
           <button class="btn-acao btn-som" id="btn-novo-caca">Novo Tabuleiro</button>
+          <button class="btn-acao" id="btn-finalizar-caca">Salvar e finalizar</button>
         </div>
         <div class="feedback" id="feedback-caca"></div>
       </div>
@@ -174,6 +224,7 @@ function iniciarCacaPalavras(container, nivel) {
         btn.dataset.c = c;
 
         btn.addEventListener("click", () => {
+          if (partidaEncerrada || salvandoResultado) return;
           if (btn.classList.contains("acertada")) return;
           if (btn.classList.contains("selecionada")) {
             btn.classList.remove("selecionada");
@@ -191,6 +242,7 @@ function iniciarCacaPalavras(container, nivel) {
 
     document.getElementById("btn-limpar-caca").addEventListener("click", limparSelecao);
     document.getElementById("btn-novo-caca").addEventListener("click", renderizar);
+    document.getElementById("btn-finalizar-caca").addEventListener("click", finalizarPartida);
   }
 
   renderizar();

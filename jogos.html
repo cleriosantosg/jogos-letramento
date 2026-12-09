@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jogos Web para Letramento - E.E.E.F. Figueiras</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/leitura-visual-sonora.css">
+  <link rel="stylesheet" href="css/caca-palavras.css">
+  <link rel="stylesheet" href="css/forca.css">
+  <link rel="stylesheet" href="css/serpente-palavras.css">
+  <link rel="stylesheet" href="css/espaco.css">
+  <link rel="stylesheet" href="css/mapa-brasil.css">
+  <link rel="stylesheet" href="css/alunos.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>🎮 Jogos Web para Letramento</h1>
+    <p>E.E.E.F. Figueiras — 1º e 2º Ano</p>
+    <a class="link-inicio" href="index.html">← Início</a>
+    <div class="seletor-nivel">
+      <label for="nivel">Turma / Nível:</label>
+      <select id="nivel">
+        <option value="1">1º Ano (Palavras Simples)</option>
+        <option value="2">2º Ano (Palavras Complexas)</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="painel-alunos" aria-labelledby="titulo-alunos">
+      <div class="cabecalho-alunos">
+        <div>
+          <h2 id="titulo-alunos">👩‍🎓 Alunos e resultados</h2>
+          <p>Cadastre ou selecione um aluno para registrar o desempenho nos jogos.</p>
+        </div>
+        <div class="acoes-alunos">
+          <button type="button" class="btn-placares" id="alternar-placares" aria-controls="resultados-aluno" aria-expanded="true">
+            Esconder placares
+          </button>
+          <span class="status-banco" id="status-banco" role="status">Carregando dados locais...</span>
+        </div>
+      </div>
+      <form class="form-aluno" id="form-aluno">
+        <label for="nome-aluno">Nome do aluno</label>
+        <input id="nome-aluno" name="nome" type="text" maxlength="80" autocomplete="off" required>
+        <button type="submit">Cadastrar aluno</button>
+      </form>
+      <div class="selecao-aluno">
+        <label for="aluno-atual">Aluno selecionado</label>
+        <select id="aluno-atual" disabled>
+          <option value="">Carregando alunos...</option>
+        </select>
+      </div>
+      <div class="resultados-aluno" id="resultados-aluno" aria-live="polite">
+        Cadastre ou selecione um aluno para consultar os resultados.
+      </div>
+    </section>
+
+    <nav class="menu-jogos" id="menu-jogos">
+      <button class="card-jogo ativo" data-jogo="leitura">
+        <span>🔊🖼️</span>
+        <strong>Leitura Visual/Sonora</strong>
+      </button>
+      <button class="card-jogo" data-jogo="caca">
+        <span>🔍🔤</span>
+        <strong>Caça-Palavras</strong>
+      </button>
+      <button class="card-jogo" data-jogo="forca">
+        <span>🎯📝</span>
+        <strong>Jogo da Forca</strong>
+      </button>
+      <button class="card-jogo" data-jogo="serpente">
+        <span>🐍🔠</span>
+        <strong>Serpente das Palavras</strong>
+      </button>
+      <button class="card-jogo" data-jogo="espaco">
+        <span>🪐☀️</span>
+        <strong>Espaço</strong>
+      </button>
+      <button class="card-jogo" data-jogo="mapa-brasil">
+        <span>🗺️📍</span>
+        <strong>Mapa do Brasil</strong>
+      </button>
+    </nav>
+
+    <section id="area-jogo" class="palco-jogo"></section>
+  </main>
+
+  <script src="js/dados-palavras.js"></script>
+  <script src="js/alunos.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/leitura-visual-sonora.js"></script>
+  <script src="js/caca-palavras.js"></script>
+  <script src="js/forca.js"></script>
+  <script src="js/serpente-palavras.js"></script>
+  <script src="js/espaco.js"></script>
+  <script src="js/mapa-brasil-geometria.js"></script>
+  <script src="js/mapa-brasil.js"></script>
+  <script>
+    const areaJogo = document.getElementById("area-jogo");
+    const seletorNivel = document.getElementById("nivel");
+    const botoesMenu = document.querySelectorAll(".card-jogo");
+
+    const jogoPorHash = window.location.hash.slice(1);
+    let jogoAtual = [...botoesMenu].some(botao => botao.dataset.jogo === jogoPorHash)
+      ? jogoPorHash
+      : "leitura";
+
+    botoesMenu.forEach(botao => {
+      botao.classList.toggle("ativo", botao.dataset.jogo === jogoAtual);
+    });
+
+    function carregarJogo() {
+      const nivel = seletorNivel.value;
+      if (jogoAtual !== "serpente" && typeof window.encerrarSerpentePalavras === "function") {
+        window.encerrarSerpentePalavras();
+      }
+
+      if (jogoAtual === "leitura") {
+        iniciarLeituraVisualSonora(areaJogo, nivel);
+      } else if (jogoAtual === "caca") {
+        iniciarCacaPalavras(areaJogo, nivel);
+      } else if (jogoAtual === "forca") {
+        iniciarForca(areaJogo, nivel);
+      } else if (jogoAtual === "serpente") {
+        iniciarSerpentePalavras(areaJogo, nivel);
+      } else if (jogoAtual === "espaco") {
+        iniciarEspaco(areaJogo, nivel);
+      } else if (jogoAtual === "mapa-brasil") {
+        iniciarMapaBrasil(areaJogo, nivel);
+      }
+    }
+
+    botoesMenu.forEach(botao => {
+      botao.addEventListener("click", () => {
+        botoesMenu.forEach(b => b.classList.remove("ativo"));
+        botao.classList.add("ativo");
+        jogoAtual = botao.dataset.jogo;
+        window.history.replaceState(null, "", `#${jogoAtual}`);
+        carregarJogo();
+      });
+    });
+
+    seletorNivel.addEventListener("change", carregarJogo);
+    carregarJogo();
+  </script>
+</body>
+</html>

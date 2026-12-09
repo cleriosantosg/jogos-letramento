@@ -10,7 +10,9 @@ const AlunosApp = (() => {
     leitura: "Leitura Visual/Sonora",
     caca: "Caça-Palavras",
     forca: "Jogo da Forca",
-    serpente: "Serpente das Palavras"
+    serpente: "Serpente das Palavras",
+    espaco: "Espaço",
+    "mapa-brasil": "Mapa do Brasil"
   };
   let estado = null;
   let alunoId = null;

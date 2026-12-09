@@ -1,6 +1,8 @@
 function iniciarForca(container, nivel) {
   const lista = obterPalavrasPorNivel(nivel);
   let indiceAtual = 0;
+  let rodadasSalvas = 0;
+  let jogoEncerrado = false;
 
   function renderizarRodada() {
     const alvo = lista[indiceAtual % lista.length];
@@ -10,6 +12,22 @@ function iniciarForca(container, nivel) {
     const maxErros = 6;
     const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
     let resultadoSalvo = false;
+
+    function salvarRodada({ parcial, venceu, erros }) {
+      if (resultadoSalvo) return true;
+
+      const salvo = AlunosApp.salvarResultado({
+        jogo: "forca",
+        nivel: Number(nivel),
+        pontuacao: venceu ? Math.max(0, 10 - erros) : 0,
+        acertos: letrasCertas.size,
+        erros,
+        detalhes: { palavra, parcial }
+      });
+      resultadoSalvo = salvo;
+      if (salvo) rodadasSalvas++;
+      return salvo;
+    }
 
     function desenharEstado() {
       const erros = letrasErradas.size;
@@ -51,6 +69,7 @@ function iniciarForca(container, nivel) {
         <div>
           <button class="btn-acao btn-som" id="btn-dica-som">🔊 Ouvir Dica</button>
           ${(venceu || perdeu) ? `<button class="btn-acao" id="btn-proxima-forca">Próxima Palavra</button>` : ""}
+          <button class="btn-acao" id="btn-finalizar-forca">Salvar e finalizar</button>
         </div>
 
         <div class="feedback" id="feedback-forca"></div>
@@ -68,24 +87,45 @@ function iniciarForca(container, nivel) {
       }
 
       if ((venceu || perdeu) && !resultadoSalvo) {
-        resultadoSalvo = true;
-        AlunosApp.salvarResultado({
-          jogo: "forca",
-          nivel: Number(nivel),
-          pontuacao: venceu ? Math.max(0, 10 - erros) : 0,
-          acertos: letrasCertas.size,
-          erros,
-          detalhes: { palavra }
-        });
+        salvarRodada({ parcial: false, venceu, erros });
       }
 
       document.getElementById("btn-dica-som").addEventListener("click", () => {
         falarTexto(alvo.dica);
       });
 
+      document.getElementById("btn-finalizar-forca").addEventListener("click", () => {
+        if (jogoEncerrado) return;
+
+        const feedbackFinal = document.getElementById("feedback-forca");
+        const jogouRodada = letrasCertas.size > 0 || letrasErradas.size > 0;
+        if (!resultadoSalvo && jogouRodada && !salvarRodada({
+          parcial: !venceu && !perdeu,
+          venceu,
+          erros
+        })) {
+          feedbackFinal.style.color = "#dc2626";
+          feedbackFinal.textContent = "Não foi possível salvar. Selecione um aluno e tente novamente.";
+          return;
+        }
+        if (!resultadoSalvo && rodadasSalvas === 0) {
+          feedbackFinal.style.color = "#b45309";
+          feedbackFinal.textContent = "Jogue uma rodada antes de finalizar para salvar seu resultado.";
+          return;
+        }
+
+        jogoEncerrado = true;
+        container.querySelectorAll("button").forEach(botao => { botao.disabled = true; });
+        feedbackFinal.style.color = "#16a34a";
+        feedbackFinal.textContent = resultadoSalvo
+          ? `Partida finalizada. Resultado da palavra ${palavra} salvo.`
+          : "Partida finalizada. Os resultados das rodadas concluídas já foram salvos.";
+      });
+
       const btnProxima = document.getElementById("btn-proxima-forca");
       if (btnProxima) {
         btnProxima.addEventListener("click", () => {
+          if (jogoEncerrado) return;
           indiceAtual++;
           renderizarRodada();
         });
@@ -93,6 +133,7 @@ function iniciarForca(container, nivel) {
 
       container.querySelectorAll(".btn-letra").forEach(btn => {
         btn.addEventListener("click", () => {
+          if (jogoEncerrado) return;
           const letra = btn.dataset.letra;
           if (palavra.includes(letra)) {
             letrasCertas.add(letra);

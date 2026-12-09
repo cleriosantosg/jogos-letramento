@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <radialGradient id="superficie" cx="30%" cy="24%" r="76%">
+      <stop offset="0" stop-color="#e4d1ba"/>
+      <stop offset=".48" stop-color="#9d8873"/>
+      <stop offset="1" stop-color="#51463e"/>
+    </radialGradient>
+    <clipPath id="limite-planeta">
+      <circle cx="64" cy="64" r="54"/>
+    </clipPath>
+  </defs>
+  <circle cx="64" cy="66" r="57" fill="#171717" opacity=".28"/>
+  <circle cx="64" cy="64" r="54" fill="url(#superficie)"/>
+  <g clip-path="url(#limite-planeta)">
+    <path d="M8 47c18-14 28-12 42-5s28 7 42-5 24-12 41-4v24c-18 2-29 12-44 13s-25-10-42-9S22 72 8 79Z"
+      fill="#c1aa91" opacity=".22"/>
+    <g fill="#55483f" stroke="#d7c3aa" stroke-width="2.2">
+      <circle cx="39" cy="41" r="12"/>
+      <circle cx="86" cy="34" r="6"/>
+      <circle cx="89" cy="78" r="11"/>
+      <circle cx="47" cy="88" r="7"/>
+      <circle cx="25" cy="66" r="4.5"/>
+      <circle cx="67" cy="61" r="4"/>
+      <circle cx="72" cy="99" r="3.5"/>
+      <circle cx="104" cy="54" r="4"/>
+    </g>
+    <g fill="#302b28" opacity=".52">
+      <circle cx="39" cy="41" r="7"/>
+      <circle cx="89" cy="78" r="6.5"/>
+      <circle cx="47" cy="88" r="3.8"/>
+      <circle cx="25" cy="66" r="2.4"/>
+      <circle cx="67" cy="61" r="2"/>
+      <circle cx="72" cy="99" r="1.8"/>
+      <circle cx="104" cy="54" r="2.2"/>
+    </g>
+    <path d="M14 101c16-13 30-8 39-2m24-84c18 1 32 11 39 25" fill="none"
+      stroke="#ead8c2" stroke-linecap="round" stroke-width="3" opacity=".24"/>
+  </g>
+  <circle cx="64" cy="64" r="54" fill="none" stroke="#55463d" stroke-width="3"/>
+</svg>

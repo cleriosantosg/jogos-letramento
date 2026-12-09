@@ -1,0 +1,92 @@
+.home-container {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.home-apresentacao {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.home-etiqueta {
+  margin-bottom: 0.5rem;
+  color: #15803d;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.home-apresentacao h2 {
+  margin-bottom: 0.6rem;
+  color: #1d4ed8;
+  font-size: clamp(1.7rem, 5vw, 2.4rem);
+}
+
+.home-apresentacao > p:last-child {
+  font-size: 1.1rem;
+}
+
+.home-jogos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 1rem;
+}
+
+.home-card {
+  display: flex;
+  min-height: 225px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.4rem;
+  border: 2px solid #dbeafe;
+  border-radius: 18px;
+  background: var(--branco);
+  color: var(--texto);
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(30, 64, 175, 0.08);
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.home-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primaria);
+  box-shadow: 0 8px 20px rgba(30, 64, 175, 0.14);
+}
+
+.home-card:focus-visible {
+  outline: 3px solid var(--alerta);
+  outline-offset: 3px;
+}
+
+.home-icone {
+  margin-bottom: 0.8rem;
+  font-size: 2.3rem;
+}
+
+.home-card h3 {
+  margin-bottom: 0.5rem;
+  color: #1d4ed8;
+  font-size: 1.2rem;
+}
+
+.home-card p {
+  line-height: 1.5;
+}
+
+.home-acao {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: #15803d;
+  font-weight: 700;
+}
+
+.home-observacao {
+  margin: 1.5rem 0 0;
+  text-align: center;
+  line-height: 1.5;
+}
+

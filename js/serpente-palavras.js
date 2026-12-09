@@ -87,7 +87,7 @@ function iniciarSerpentePalavras(container, nivel) {
       <div>
         <button class="btn-acao btn-som" id="btn-falar-serpente">🔊 Ouvir Palavra</button>
         <button class="btn-acao" id="btn-reiniciar-serpente">Reiniciar</button>
-        <button class="btn-acao btn-finalizar-serpente" id="btn-finalizar-serpente">Finalizar e salvar</button>
+        <button class="btn-acao btn-finalizar-serpente" id="btn-finalizar-serpente">Salvar e finalizar</button>
       </div>
 
       <div class="controles-direcao">
@@ -114,7 +114,7 @@ function iniciarSerpentePalavras(container, nivel) {
 
     document.getElementById("btn-finalizar-serpente").addEventListener("click", async evento => {
       if (jogoEncerrado || salvandoResultado) return;
-      if (palavrasConcluidas === 0 && erros === 0) {
+      if (pontos === 0 && palavrasConcluidas === 0 && erros === 0) {
         const feedback = document.getElementById("feedback-serpente");
         feedback.textContent = "Jogue um pouco antes de finalizar para salvar seu resultado.";
         feedback.style.color = "#b45309";
@@ -138,7 +138,9 @@ function iniciarSerpentePalavras(container, nivel) {
       });
       salvandoResultado = false;
       jogoEncerrado = salvo;
-      botaoFinalizar.disabled = salvo;
+      if (salvo) {
+        container.querySelectorAll("button").forEach(botao => { botao.disabled = true; });
+      }
       feedback.textContent = salvo
         ? `Partida salva! ${palavrasConcluidas} palavra(s) concluída(s), ${pontos} pontos.`
         : "Não foi possível salvar. Verifique a conexão, selecione um aluno e tente novamente.";

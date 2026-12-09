@@ -38,7 +38,7 @@ function iniciarLeituraVisualSonora(container, nivel) {
       </div>
 
       <button class="btn-acao btn-som" id="btn-ouvir">🔊 Ouvir Palavra</button>
-      <button class="btn-acao" id="btn-finalizar-leitura">Finalizar e salvar</button>
+      <button class="btn-acao" id="btn-finalizar-leitura">Salvar e finalizar</button>
 
       <div class="opcoes-imagens">
         ${opcoes.map(op => `

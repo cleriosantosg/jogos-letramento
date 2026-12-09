@@ -3,7 +3,8 @@ function falarTexto(texto) {
   window.speechSynthesis.cancel();
   const fala = new SpeechSynthesisUtterance(texto.toLowerCase());
   fala.lang = "pt-BR";
-  fala.rate = 0.85;
+  fala.rate = 1;
+  fala.pitch = 1.65;
   window.speechSynthesis.speak(fala);
 }
 
